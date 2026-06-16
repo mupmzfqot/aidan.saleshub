@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#1a0a2e"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="AidanTech BD"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="logo-white.png"/>
+<title>Business Development — AidanTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+
+/* ─── RESET & ROOT ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c1:#ff6eb4;   /* hot pink     */
+  --c2:#bf7fff;   /* lavender     */
+  --c3:#7edcff;   /* sky blue     */
+  --c4:#ffdc6e;   /* lemon        */
+  --c5:#7affc4;   /* mint         */
+  --dark:#1a0a2e;
+  --mid:#3b1060;
+  --txt:#fff;
+  --soft:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.14);
+  --r:20px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--dark);
+  color:var(--txt);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+/* ─── NAV ──────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;width:100%;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 64px;
+  background:rgba(26,10,46,.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.9rem;color:#fff;
+  box-shadow:0 0 20px rgba(255,110,180,.4);
+}
+.logo-text{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:-.3px}
+.logo-text span{color:var(--c1)}
+.nav-pill{
+  display:flex;gap:4px;
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:50px;padding:6px;
+}
+.nav-pill a{
+  color:rgba(255,255,255,.6);text-decoration:none;
+  font-size:.82rem;font-weight:600;
+  padding:6px 18px;border-radius:50px;
+  transition:all .25s;
+}
+.nav-pill a:hover{background:var(--soft);color:#fff}
+.nav-login{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;text-decoration:none;
+  padding:8px 20px;border-radius:50px;
+  font-size:.82rem;font-weight:700;
+  box-shadow:0 4px 18px rgba(255,110,180,.35);
+  transition:transform .2s,box-shadow .2s;white-space:nowrap;
+}
+.nav-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,110,180,.5)}
+
+/* ─── HERO ─────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  display:grid;place-items:center;
+  text-align:center;
+  padding:140px 24px 80px;
+  position:relative;overflow:hidden;
+}
+
+/* animated gradient mesh */
+.mesh{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%,  rgba(255,110,180,.35) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%,  rgba(191,127,255,.3)  0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 60% 80%,  rgba(126,220,255,.25) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 35% at 10% 80%,  rgba(255,220,110,.2)  0%,transparent 70%);
+  animation:meshShift 10s ease-in-out infinite alternate;
+}
+@keyframes meshShift{
+  0%  {filter:hue-rotate(0deg)  blur(0px)}
+  50% {filter:hue-rotate(15deg) blur(1px)}
+  100%{filter:hue-rotate(-10deg)blur(0px)}
+}
+
+/* floating candy pills */
+.pill{
+  position:absolute;border-radius:50px;opacity:.18;
+  animation:drift linear infinite;
+}
+.pill-1{width:120px;height:40px;background:var(--c1);top:15%;left:5%; animation-duration:14s}
+.pill-2{width:80px; height:28px;background:var(--c2);top:30%;right:8%;animation-duration:18s;animation-delay:-5s}
+.pill-3{width:60px; height:22px;background:var(--c4);bottom:25%;left:12%;animation-duration:12s;animation-delay:-3s}
+.pill-4{width:100px;height:34px;background:var(--c5);bottom:35%;right:10%;animation-duration:16s;animation-delay:-8s}
+.pill-5{width:50px; height:18px;background:var(--c3);top:55%;left:3%; animation-duration:20s;animation-delay:-2s}
+@keyframes drift{
+  0%  {transform:translateY(0)  rotate(-8deg)}
+  50% {transform:translateY(-30px)rotate(8deg)}
+  100%{transform:translateY(0)  rotate(-8deg)}
+}
+
+.hero-inner{position:relative;z-index:1;max-width:800px}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,110,180,.15);border:1px solid rgba(255,110,180,.35);
+  border-radius:50px;padding:8px 22px;margin-bottom:28px;
+  font-size:.78rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--c1);
+  animation:up .7s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--c1);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:800;line-height:1.05;
+  margin-bottom:22px;
+  animation:up .7s .1s ease both;
+}
+.grad-text{
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:1.1rem;color:rgba(255,255,255,.6);
+  max-width:520px;margin:0 auto 44px;
+  animation:up .7s .2s ease both;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  color:#fff;text-decoration:none;
+  padding:14px 32px;border-radius:50px;font-weight:700;font-size:.95rem;
+  box-shadow:0 8px 30px rgba(255,110,180,.4);
+  transition:transform .25s,box-shadow .25s;
+  animation:up .7s .3s ease both;
+}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(255,110,180,.5)}
+.hero-links{
+  display:flex;gap:14px;justify-content:center;
+  margin-bottom:48px;
+  animation:up .7s .4s ease both;
+}
+.hero-links a{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.7);text-decoration:none;
+  transition:background .2s,color .2s,transform .2s;
+}
+.hero-links a:hover{background:rgba(255,255,255,.2);color:#fff;transform:scale(1.15)}
+
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.3);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;
+  animation:bounce 2s infinite;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── STATS STRIP ───────────────────────────────────── */
+.stats-strip{
+  background:var(--soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:36px 24px;
+}
+.stats-inner{
+  max-width:900px;margin:0 auto;
+  display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:24px;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:800;line-height:1}
+.stat-num.pink  {color:var(--c1)}
+.stat-num.purple{color:var(--c2)}
+.stat-num.blue  {color:var(--c3)}
+.stat-lbl{font-size:.75rem;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;margin-top:6px}
+.stat-div{width:1px;height:40px;background:var(--border)}
+
+/* ─── SECTION COMMONS ───────────────────────────────── */
+.section{padding:110px 24px;position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:50px;padding:6px 18px;
+  font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.7);margin-bottom:18px;
+}
+.sec-label .dot{width:6px;height:6px;border-radius:50%}
+.sec-title{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;
+  margin-bottom:14px;line-height:1.15;
+}
+.sec-sub{color:rgba(255,255,255,.5);font-size:1rem;max-width:500px;line-height:1.75}
+
+/* ─── TEAM SECTION ──────────────────────────────────── */
+#team{background:linear-gradient(180deg,#1a0a2e 0%,#200d38 100%)}
+.team-header{text-align:center;margin-bottom:72px}
+.team-header .sec-sub{margin:0 auto}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:28px}
+
+.card{
+  border-radius:28px;overflow:hidden;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(10px);
+  transition:transform .35s,box-shadow .35s;
+  position:relative;
+}
+.card:hover{transform:translateY(-10px)}
+.card:nth-child(1):hover{box-shadow:0 30px 70px rgba(255,110,180,.25)}
+.card:nth-child(2):hover{box-shadow:0 30px 70px rgba(191,127,255,.25)}
+.card:nth-child(3):hover{box-shadow:0 30px 70px rgba(126,220,255,.25)}
+
+/* card top banner */
+.c-banner{
+  height:260px;position:relative;overflow:hidden;
+  background:#0d0520;
+}
+/* gradient overlay — colour tint top, dark fade bottom */
+.card:nth-child(1) .c-banner::before{background:linear-gradient(to bottom,rgba(255,110,180,.18) 0%,rgba(13,5,32,.82) 100%)}
+.card:nth-child(2) .c-banner::before{background:linear-gradient(to bottom,rgba(191,127,255,.18) 0%,rgba(13,5,32,.82) 100%)}
+.card:nth-child(3) .c-banner::before{background:linear-gradient(to bottom,rgba(126,220,255,.18) 0%,rgba(13,5,32,.82) 100%)}
+.c-banner::before{content:'';position:absolute;inset:0;z-index:1}
+.c-banner::after{display:none}
+
+.c-banner-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  z-index:0;display:block;
+  image-rendering:-webkit-optimize-contrast;
+  filter:contrast(1.08) saturate(1.05);
+}
+
+.c-body{padding:22px 28px 30px}
+
+.c-tag{
+  display:inline-block;border-radius:50px;
+  padding:4px 14px;font-size:.7rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+}
+.card:nth-child(1) .c-tag{background:rgba(255,110,180,.2);color:var(--c1)}
+.card:nth-child(2) .c-tag{background:rgba(191,127,255,.2);color:var(--c2)}
+.card:nth-child(3) .c-tag{background:rgba(126,220,255,.2);color:var(--c3)}
+
+.c-name{font-family:'Outfit',sans-serif;font-size:1.7rem;font-weight:800;margin-bottom:10px}
+.c-bio{color:rgba(255,255,255,.55);font-size:.88rem;line-height:1.7;margin-bottom:22px}
+
+.c-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  border-radius:50px;padding:5px 14px;
+  font-size:.72rem;font-weight:600;color:rgba(255,255,255,.7);
+}
+
+.c-footer{display:flex;align-items:center;justify-content:space-between}
+.c-contact{
+  display:flex;align-items:center;gap:6px;
+  color:rgba(255,255,255,.4);font-size:.8rem;text-decoration:none;
+  transition:color .2s;
+}
+.c-contact:hover{color:var(--c1)}
+.c-socials{display:flex;gap:8px}
+.soc{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.soc:hover{background:var(--soft);transform:scale(1.1)}
+.soc-wa{color:#25D366}
+.soc-wa:hover{background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.4)}
+
+/* ─── ABOUT SECTION ─────────────────────────────────── */
+#about{background:#200d38}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-left .sec-sub{margin-bottom:36px}
+
+.pillars{display:flex;flex-direction:column;gap:14px}
+.pillar{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:16px;padding:18px 20px;
+  transition:border-color .25s;
+}
+.pillar:hover{border-color:var(--c1)}
+.p-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.pillar:nth-child(1) .p-icon{background:rgba(255,110,180,.15)}
+.pillar:nth-child(2) .p-icon{background:rgba(191,127,255,.15)}
+.pillar:nth-child(3) .p-icon{background:rgba(126,220,255,.15)}
+.p-content strong{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.p-content span{color:rgba(255,255,255,.5);font-size:.83rem;line-height:1.55}
+
+/* right: KPI bento box */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bento-card{
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:20px;padding:28px 24px;
+  transition:transform .3s,border-color .3s;
+}
+.bento-card:hover{transform:translateY(-4px)}
+.bento-card:nth-child(1){grid-column:1/-1;border-color:rgba(255,110,180,.3);background:rgba(255,110,180,.07)}
+.bento-card:nth-child(2){border-color:rgba(191,127,255,.3);background:rgba(191,127,255,.07)}
+.bento-card:nth-child(3){border-color:rgba(126,220,255,.3);background:rgba(126,220,255,.07)}
+.bento-card:nth-child(4){border-color:rgba(122,255,196,.3);background:rgba(122,255,196,.07)}
+.bento-icon{font-size:1.6rem;margin-bottom:12px}
+.bento-val{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.bento-card:nth-child(1) .bento-val{color:var(--c1)}
+.bento-card:nth-child(2) .bento-val{color:var(--c2)}
+.bento-card:nth-child(3) .bento-val{color:var(--c3)}
+.bento-card:nth-child(4) .bento-val{color:var(--c5)}
+.bento-desc{color:rgba(255,255,255,.5);font-size:.8rem;line-height:1.5}
+
+/* ─── VALUES SECTION ────────────────────────────────── */
+#values{background:linear-gradient(180deg,#200d38,#1a0a2e)}
+.values-hd{text-align:center;margin-bottom:60px}
+.values-hd .sec-sub{margin:0 auto}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.val-card{
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:22px;padding:34px 26px;
+  text-align:center;
+  transition:transform .3s,border-color .3s;
+}
+.val-card:hover{transform:translateY(-6px)}
+.val-card:nth-child(1):hover{border-color:rgba(255,110,180,.5)}
+.val-card:nth-child(2):hover{border-color:rgba(191,127,255,.5)}
+.val-card:nth-child(3):hover{border-color:rgba(126,220,255,.5)}
+.val-card:nth-child(4):hover{border-color:rgba(255,220,110,.5)}
+.val-icon-wrap{
+  width:60px;height:60px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin:0 auto 18px;
+}
+.val-card:nth-child(1) .val-icon-wrap{background:rgba(255,110,180,.15)}
+.val-card:nth-child(2) .val-icon-wrap{background:rgba(191,127,255,.15)}
+.val-card:nth-child(3) .val-icon-wrap{background:rgba(126,220,255,.15)}
+.val-card:nth-child(4) .val-icon-wrap{background:rgba(255,220,110,.15)}
+.val-card h3{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:800;margin-bottom:10px}
+.val-card p{color:rgba(255,255,255,.5);font-size:.83rem;line-height:1.65}
+
+/* ─── FOOTER ────────────────────────────────────────── */
+footer{
+  background:#100620;
+  border-top:1px solid var(--border);
+  padding:64px 24px 40px;
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;
+  margin-bottom:8px;
+}
+.footer-logo span{color:var(--c1)}
+.footer-tagline{color:rgba(255,255,255,.4);font-size:.85rem;margin-bottom:32px}
+.footer-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.f-chip{
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:50px;padding:6px 18px;
+  font-size:.75rem;color:rgba(255,255,255,.5);font-weight:600;
+}
+.footer-socials{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-bottom:28px;
+}
+.fsoc{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--soft);border:1px solid var(--border);
+  border-radius:50px;padding:10px 20px;
+  color:rgba(255,255,255,.7);text-decoration:none;
+  font-size:.82rem;font-weight:600;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.fsoc:hover{background:rgba(255,255,255,.12);color:#fff;transform:translateY(-2px)}
+.fsoc-login{border-color:rgba(255,110,180,.4);color:var(--c1)}
+.fsoc-login:hover{background:rgba(255,110,180,.15);border-color:var(--c1)}
+.footer-line{width:60px;height:2px;border-radius:2px;margin:0 auto 28px;
+  background:linear-gradient(90deg,var(--c1),var(--c2))}
+.footer-copy{color:rgba(255,255,255,.2);font-size:.75rem;letter-spacing:.5px}
+
+/* ─── SCROLL REVEAL ─────────────────────────────────── */
+.sr{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.sr.d1{transition-delay:.1s}.sr.d2{transition-delay:.2s}.sr.d3{transition-delay:.3s}
+.sr.in{opacity:1;transform:translateY(0)}
+
+/* ─── LOGIN OVERLAY ──────────────────────────────────── */
+#lo{display:none;position:fixed;inset:0;z-index:9999;background:#1a0a2e}
+#lo.open{display:flex}
+/* scene */
+#lo .lo-sc{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#lo .lo-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 40%,rgba(255,110,180,.4) 0%,transparent 65%),radial-gradient(ellipse 55% 55% at 75% 20%,rgba(191,127,255,.35) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 10% 80%,rgba(126,220,255,.3) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 80% 75%,rgba(122,255,196,.25) 0%,transparent 65%);animation:loGlow 8s ease-in-out infinite alternate}
+@keyframes loGlow{0%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(20deg) brightness(1.1)}100%{filter:hue-rotate(-15deg) brightness(.95)}}
+#lo .lo-ow{position:absolute;width:520px;height:520px}
+#lo .lo-o{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.07);animation:loSpin linear infinite}
+#lo .lo-o1{animation-duration:18s}
+#lo .lo-o2{inset:50px;animation-duration:28s;animation-direction:reverse;border-color:rgba(255,110,180,.15)}
+#lo .lo-o3{inset:110px;animation-duration:22s;border-color:rgba(191,127,255,.15)}
+#lo .lo-o1::before,#lo .lo-o1::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#ff6eb4;box-shadow:0 0 12px #ff6eb4;top:50%;left:-5px;transform:translateY(-50%)}
+#lo .lo-o1::after{left:auto;right:-5px;background:#7edcff;box-shadow:0 0 12px #7edcff}
+@keyframes loSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#lo .lo-sh{position:absolute;animation:loFloat ease-in-out infinite}
+@keyframes loFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+#lo .lo-s1{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#ff6eb4,#bf7fff);top:15%;left:12%;animation-duration:5.5s;opacity:.85;box-shadow:0 8px 30px rgba(255,110,180,.4)}
+#lo .lo-s2{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7edcff,#7affc4);top:22%;right:15%;animation-duration:7s;animation-delay:-2s;opacity:.8}
+#lo .lo-s3{width:28px;height:28px;border-radius:8px;background:#ffdc6e;bottom:28%;left:18%;animation-duration:6s;animation-delay:-1s;opacity:.75}
+#lo .lo-s4{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#bf7fff,#ff6eb4);bottom:20%;right:12%;animation-duration:8s;animation-delay:-3s;opacity:.8}
+#lo .lo-s5{width:20px;height:20px;border-radius:50%;background:#7affc4;top:50%;left:8%;animation-duration:4.5s;animation-delay:-4s;opacity:.7}
+#lo .lo-cc{position:relative;z-index:2;width:260px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:32px 28px;backdrop-filter:blur(20px);text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+#lo .lo-cl{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#ff6eb4,#bf7fff);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:900;color:#fff;margin:0 auto 18px;box-shadow:0 8px 28px rgba(255,110,180,.45);animation:loBounce 3s ease-in-out infinite}
+@keyframes loBounce{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}}
+#lo .lo-cc h2{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:6px;color:#fff}
+#lo .lo-cc p{color:rgba(255,255,255,.5);font-size:.78rem;line-height:1.5;margin-bottom:20px}
+#lo .lo-ms{display:flex;justify-content:space-around;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 8px;border:1px solid rgba(255,255,255,.08)}
+#lo .lo-mn{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:800;color:#ff6eb4}
+#lo .lo-ml{font-size:.62rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+#lo .lo-tk{position:absolute;bottom:0;left:0;right:0;padding:12px 0;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.13);overflow:hidden;white-space:nowrap}
+#lo .lo-tki{display:inline-block;animation:loMq 22s linear infinite;font-size:.75rem;color:rgba(255,255,255,.35);letter-spacing:.5px;font-weight:600}
+@keyframes loMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* panel */
+#lo .lo-pn{width:480px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;padding:48px 52px;background:rgba(255,255,255,.03);border-left:1px solid rgba(255,255,255,.13);position:relative;overflow:hidden;overflow-y:auto}
+#lo .lo-pn::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,180,.1),transparent 70%);top:-80px;right:-80px;pointer-events:none}
+#lo .lo-pn::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(191,127,255,.08),transparent 70%);bottom:-60px;left:-60px;pointer-events:none}
+#lo .lo-back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.4);background:none;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;font-weight:600;margin-bottom:32px;cursor:pointer;transition:color .2s;position:relative;z-index:1}
+#lo .lo-back:hover{color:#ff6eb4}
+#lo .lo-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;position:relative;z-index:1}
+#lo .lo-bd{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#ff6eb4,#bf7fff);box-shadow:0 0 10px #ff6eb4;animation:blink 1.8s infinite}
+#lo .lo-brand span{font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:800;color:#fff}
+#lo .lo-brand em{color:#ff6eb4;font-style:normal}
+/* tabs */
+#lo .lo-tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:5px;margin-bottom:28px;position:relative;z-index:1}
+#lo .lo-tab{flex:1;padding:10px;border-radius:10px;border:none;background:transparent;color:rgba(255,255,255,.45);font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+#lo .lo-tab.active{background:linear-gradient(135deg,#ff6eb4,#bf7fff);color:#fff;box-shadow:0 4px 16px rgba(255,110,180,.3)}
+/* form */
+#lo .lo-fw{position:relative;z-index:1}
+#lo .lo-ft{font-family:'Outfit',sans-serif;font-size:1.7rem;font-weight:800;line-height:1.15;margin-bottom:6px;color:#fff}
+#lo .lo-fsub{color:rgba(255,255,255,.45);font-size:.85rem;margin-bottom:22px;line-height:1.6}
+#lo .lo-fsub strong{color:rgba(255,255,255,.7)}
+#lo .lo-gg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;margin-bottom:20px}
+#lo .lo-gg:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+#lo .lo-or{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#lo .lo-or::before,#lo .lo-or::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.13)}
+#lo .lo-or span{color:rgba(255,255,255,.3);font-size:.75rem}
+#lo .lo-fields{display:flex;flex-direction:column;gap:14px}
+#lo .lo-field{display:flex;flex-direction:column;gap:6px}
+#lo .lo-field label{font-size:.73rem;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.5px;text-transform:uppercase}
+#lo .lo-iw{position:relative}
+#lo .lo-ii{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.3);pointer-events:none;display:flex;transition:color .25s}
+#lo .lo-iw:focus-within .lo-ii{color:#ff6eb4}
+#lo .lo-iw input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:13px 14px 13px 42px;color:#fff;font-size:.9rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .25s,background .25s,box-shadow .25s;-webkit-appearance:none}
+#lo .lo-iw input::placeholder{color:rgba(255,255,255,.22)}
+#lo .lo-iw input:focus{border-color:#ff6eb4;background:rgba(255,110,180,.06);box-shadow:0 0 0 3px rgba(255,110,180,.15)}
+#lo .lo-eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);padding:4px;display:flex;transition:color .2s}
+#lo .lo-eye:hover{color:rgba(255,255,255,.7)}
+#lo .lo-ext{display:flex;align-items:center;justify-content:space-between;margin-top:-2px}
+#lo .lo-rem{display:flex;align-items:center;gap:8px;cursor:pointer}
+#lo .lo-rem input{width:15px;height:15px;accent-color:#ff6eb4;cursor:pointer}
+#lo .lo-rem span{font-size:.79rem;color:rgba(255,255,255,.5)}
+#lo .lo-fgt{font-size:.79rem;color:#bf7fff;background:none;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;padding:0;transition:color .2s}
+#lo .lo-fgt:hover{color:#fff}
+#lo .lo-sbars{display:flex;gap:4px;margin-top:6px}
+#lo .lo-sbar{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);transition:background .3s}
+#lo .lo-slbl{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:4px;height:14px}
+#lo .lo-terms{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.5;margin-top:2px}
+#lo .lo-terms a{color:#bf7fff;text-decoration:none}
+#lo .lo-err{display:none;align-items:center;gap:8px;background:rgba(255,100,100,.12);border:1px solid rgba(255,100,100,.3);border-radius:10px;padding:10px 14px;font-size:.82rem;color:#ff7070;font-weight:600;margin-bottom:4px;animation:loShk .35s ease}
+#lo .lo-err.show{display:flex}
+@keyframes loShk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#lo .lo-sub{width:100%;background:linear-gradient(135deg,#ff6eb4,#bf7fff);color:#fff;border:none;border-radius:12px;padding:14px;font-size:.92rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(255,110,180,.3);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;margin-top:4px}
+#lo .lo-sub:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,110,180,.4)}
+#lo .lo-sub.loading{pointer-events:none;opacity:.7}
+#lo .lo-sub.loading .lo-bt{opacity:0}
+#lo .lo-spin{position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-9px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:loSpin .7s linear infinite;display:none}
+#lo .lo-sub.loading .lo-spin{display:block}
+#lo .lo-sw{text-align:center;font-size:.8rem;color:rgba(255,255,255,.35);margin-top:16px;position:relative;z-index:1}
+#lo .lo-sw button{background:none;border:none;color:#ff6eb4;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;cursor:pointer;padding:0}
+#lo .lo-sw button:hover{color:#fff}
+#lo .lo-pf{text-align:center;margin-top:20px;position:relative;z-index:1;color:rgba(255,255,255,.2);font-size:.7rem}
+#lo .lo-fv{transition:opacity .3s,transform .3s}
+#lo .lo-fv.lo-h{opacity:0;transform:translateX(16px);pointer-events:none;position:absolute;width:calc(100% - 104px)}
+@media(max-width:960px){
+  #lo{flex-direction:column}
+  #lo .lo-sc{min-height:280px;flex:none}
+  #lo .lo-ow{width:260px;height:260px}
+  #lo .lo-pn{width:100%;padding:36px 28px 60px;border-left:none;border-top:1px solid rgba(255,255,255,.13)}
+  #lo .lo-fv.lo-h{width:calc(100% - 56px)}
+}
+@media(max-width:480px){
+  #lo .lo-pn{padding:28px 20px 56px}
+  #lo .lo-ft{font-size:1.45rem}
+  #lo .lo-fv.lo-h{width:calc(100% - 40px)}
+}
+
+@keyframes loSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes loShk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* ─── HERO LOGIN CARD ───────────────────────────────── */
+.hero-login{width:100%;max-width:400px;margin:32px auto 24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px 26px;backdrop-filter:blur(24px);box-shadow:0 24px 72px rgba(0,0,0,.35);text-align:left;animation:up .7s .3s ease both}
+.hl-tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:4px;margin-bottom:18px}
+.hl-tab{flex:1;padding:8px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,.45);font-family:'Plus Jakarta Sans',sans-serif;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .22s}
+.hl-tab.active{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 4px 14px rgba(255,110,180,.3)}
+.hl-field{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.hl-field label{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.5px;text-transform:uppercase}
+.hl-iw{position:relative}
+.hl-iw input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px 10px 38px;color:#fff;font-size:.88rem;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .22s,box-shadow .22s;-webkit-appearance:none}
+.hl-iw input::placeholder{color:rgba(255,255,255,.2)}
+.hl-iw input:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(255,110,180,.15)}
+.hl-ii{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.28);display:flex;pointer-events:none;transition:color .22s}
+.hl-iw:focus-within .hl-ii{color:var(--c1)}
+.hl-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.28);padding:4px;display:flex;transition:color .2s}
+.hl-eye:hover{color:rgba(255,255,255,.6)}
+.hl-err{display:none;align-items:center;gap:6px;background:rgba(255,100,100,.1);border:1px solid rgba(255,100,100,.25);border-radius:8px;padding:8px 11px;font-size:.77rem;color:#ff7070;font-weight:600;margin-bottom:10px;animation:loShk .35s ease}
+.hl-err.show{display:flex}
+.hl-sub{width:100%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:none;border-radius:10px;padding:11px;font-size:.9rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(255,110,180,.3);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;margin-top:2px}
+.hl-sub:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,110,180,.4)}
+.hl-sub.loading{pointer-events:none;opacity:.7}
+.hl-sub.loading .hl-bt{opacity:0}
+.hl-spin{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:loSpin .7s linear infinite;display:none}
+.hl-sub.loading .hl-spin{display:block}
+.hl-gg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:9px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-family:'Plus Jakarta Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;margin-top:8px;transition:background .2s}
+.hl-gg:hover{background:rgba(255,255,255,.12)}
+.hl-div{display:flex;align-items:center;gap:10px;margin:10px 0}
+.hl-div::before,.hl-div::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
+.hl-div span{color:rgba(255,255,255,.25);font-size:.72rem}
+.hl-fv.hl-h{display:none}
+.hl-str{display:flex;gap:3px;margin-top:5px}
+.hl-sb{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);transition:background .3s}
+.hl-slbl{font-size:.68rem;color:rgba(255,255,255,.3);margin-top:3px;height:13px}
+.hl-sw{text-align:center;font-size:.76rem;color:rgba(255,255,255,.3);margin-top:12px}
+.hl-sw button{background:none;border:none;color:var(--c1);font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;font-size:.76rem;cursor:pointer;padding:0}
+
+/* ─── HAMBURGER MENU ─────────────────────────────────── */
+.mob-nav-btn{
+  display:none;width:38px;height:38px;border-radius:10px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;
+  flex-shrink:0;
+}
+.mob-nav-overlay{
+  display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+}
+.mob-nav-overlay.open{display:block}
+.mob-nav-panel{
+  position:fixed;top:0;right:-260px;height:100%;width:240px;z-index:999;
+  background:#1a0a2e;border-left:1px solid var(--border);
+  padding:28px 20px;display:flex;flex-direction:column;gap:6px;
+  transition:right .28s cubic-bezier(.4,0,.2,1);
+}
+.mob-nav-panel.open{right:0}
+.mob-nav-panel a{
+  color:rgba(255,255,255,.7);text-decoration:none;padding:11px 14px;
+  border-radius:10px;font-size:.9rem;font-weight:600;transition:background .15s;
+}
+.mob-nav-panel a:hover{background:rgba(255,255,255,.08);color:#fff}
+.mob-nav-panel .nav-login{margin-top:12px;justify-content:center}
+.mob-nav-close{
+  align-self:flex-end;background:none;border:none;color:rgba(255,255,255,.4);
+  font-size:1.3rem;cursor:pointer;padding:4px 8px;margin-bottom:8px;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────── */
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-pill{display:none}
+  .mob-nav-btn{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-card:nth-child(1){grid-column:auto}
+  .cards{grid-template-columns:1fr 1fr}
+  .c-banner{height:200px}
+}
+@media(max-width:640px){
+  .hero h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+  .hero p{font-size:.95rem}
+  .hero-cta{padding:13px 22px;font-size:.9rem}
+  .section{padding:72px 0}
+  .wrap{padding:0 18px}
+  .cards{grid-template-columns:1fr}
+  .stats-inner{gap:20px 0;flex-wrap:wrap;justify-content:center}
+  .stat{min-width:120px;text-align:center}
+  .footer-chips{gap:8px}
+  .footer-social-row{flex-direction:column;gap:14px;text-align:center}
+}
+@media(max-width:500px){
+  .bento{grid-template-columns:1fr}
+  .stats-inner .stat-div{display:none}
+  nav{padding:14px 16px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────── -->
+<nav>
+  <a class="logo" href="#">
+    <img src="logo-white.png" alt="AidanTech" style="height:36px;width:auto;display:block"/>
+  </a>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="nav-pill">
+      <a href="#team">Pasukan</a>
+      <a href="#about">Misi</a>
+      <a href="#values">Nilai</a>
+    </div>
+    <a class="nav-login" href="#login">
+      🕐 Log Masuk
+    </a>
+    <div class="mob-nav-btn" onclick="toggleMobNav()" title="Menu">☰</div>
+  </div>
+</nav>
+
+<!-- Mobile nav overlay -->
+<div class="mob-nav-overlay" id="mob-nav-overlay" onclick="toggleMobNav()"></div>
+<div class="mob-nav-panel" id="mob-nav-panel">
+  <button class="mob-nav-close" onclick="toggleMobNav()">✕</button>
+  <a href="#team" onclick="toggleMobNav()">Pasukan</a>
+  <a href="#about" onclick="toggleMobNav()">Misi</a>
+  <a href="#values" onclick="toggleMobNav()">Nilai</a>
+  <a class="nav-login" href="#login" onclick="toggleMobNav()">🕐 Log Masuk</a>
+</div>
+
+<!-- ── HERO ────────────────────────────────────────── -->
+<section class="hero">
+  <div class="mesh"></div>
+  <div class="pill pill-1"></div>
+  <div class="pill pill-2"></div>
+  <div class="pill pill-3"></div>
+  <div class="pill pill-4"></div>
+  <div class="pill pill-5"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Business Development · AidanTech
+    </div>
+
+    <h1>
+      Pitch. Follow Up.<br/>
+      <span class="grad-text">Ulang Sampai Jadi.</span>
+    </h1>
+
+    <p>Kami tak jual air, tapi kami memang pandai buka pintu. Team BD AidanTech — kecil bilangannya, besar semangatnya, dan selalu reply dalam masa 24 jam. (Kadang-kadang.)</p>
+
+    <!-- Inline login card -->
+    <div class="hero-login" id="login">
+      <div class="hl-tabs">
+        <button class="hl-tab active" id="hl-tab-login"  onclick="hlTab('login')">Log Masuk</button>
+        <button class="hl-tab"        id="hl-tab-daftar" onclick="hlTab('daftar')">Daftar Akaun</button>
+      </div>
+
+      <!-- Login form -->
+      <div class="hl-fv" id="hl-v-login">
+        <div class="hl-err" id="hl-err">⚠️ <span id="hl-err-txt"></span></div>
+        <form onsubmit="hlLogin(event)">
+          <div class="hl-field"><label>E-mel</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg></span>
+            <input type="email" id="hl-email" placeholder="nama@aidan.my" autocomplete="email" required/></div>
+          </div>
+          <div class="hl-field"><label>Kata Laluan</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="hl-pw" placeholder="••••••••" autocomplete="current-password" required/>
+            <button type="button" class="hl-eye" onclick="hlEye('hl-pw','hl-eye1')"><svg id="hl-eye1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="hl-sub" id="hl-btn-login">
+            <span class="hl-bt">Masuk Sekarang →</span><div class="hl-spin"></div>
+          </button>
+        </form>
+        <div class="hl-div"><span>atau</span></div>
+        <button class="hl-gg" onclick="loGoogle()">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.4 35.5 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8H5.9C9.3 35.5 16.1 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C43.2 35.8 44 30.2 44 24c0-1.3-.2-2.6-.4-3.9z"/></svg>
+          Teruskan dengan Google
+        </button>
+        <p class="hl-sw">Belum ada akaun? <button onclick="hlTab('daftar')">Daftar sekarang</button></p>
+      </div>
+
+      <!-- Daftar form -->
+      <div class="hl-fv hl-h" id="hl-v-daftar">
+        <form onsubmit="hlDaftar(event)">
+          <div class="hl-field"><label>Nama Penuh</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+            <input type="text" id="hl-nama" placeholder="Ahmad bin Abdullah" autocomplete="name" required/></div>
+          </div>
+          <div class="hl-field"><label>E-mel</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg></span>
+            <input type="email" id="hl-demail" placeholder="nama@gmail.com" autocomplete="email" required/></div>
+          </div>
+          <div class="hl-field"><label>Kata Laluan</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input type="password" id="hl-dpw" placeholder="Min. 8 aksara" autocomplete="new-password" required oninput="hlStrength(this.value)"/>
+            <button type="button" class="hl-eye" onclick="hlEye('hl-dpw','hl-eye2')"><svg id="hl-eye2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <div class="hl-str"><div class="hl-sb" id="hl-sb1"></div><div class="hl-sb" id="hl-sb2"></div><div class="hl-sb" id="hl-sb3"></div><div class="hl-sb" id="hl-sb4"></div></div>
+            <div class="hl-slbl" id="hl-slbl"></div>
+          </div>
+          <div class="hl-field"><label>Sahkan Kata Laluan</label>
+            <div class="hl-iw"><span class="hl-ii"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <input type="password" id="hl-dpw2" placeholder="Taip semula" autocomplete="new-password" required/></div>
+          </div>
+          <button type="submit" class="hl-sub" id="hl-btn-daftar">
+            <span class="hl-bt">Daftar Akaun →</span><div class="hl-spin"></div>
+          </button>
+        </form>
+        <div class="hl-div"><span>atau</span></div>
+        <button class="hl-gg" onclick="loGoogle()">
+          <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.2-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.1 19 13 24 13c3.1 0 5.8 1.1 7.9 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.4 35.5 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8H5.9C9.3 35.5 16.1 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C43.2 35.8 44 30.2 44 24c0-1.3-.2-2.6-.4-3.9z"/></svg>
+          Daftar dengan Google
+        </button>
+        <p class="hl-sw">Sudah ada akaun? <button onclick="hlTab('login')">Log masuk di sini</button></p>
+      </div>
+    </div>
+
+    <div class="hero-links" style="animation:up .7s .5s ease both">
+    <a href="https://www.facebook.com/AidanTechnologies.my" target="_blank" rel="noopener" title="Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/aidantechnologies" target="_blank" rel="noopener" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/aidantechnologies/" target="_blank" rel="noopener" title="LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ──────────────────────────────────── -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num pink">3</div>
+      <div class="stat-lbl">Ahli Pasukan</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num purple">100%</div>
+      <div class="stat-lbl">Komitmen</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num blue">∞</div>
+      <div class="stat-lbl">Potensi Pertumbuhan</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-num" style="color:var(--c4)">1</div>
+      <div class="stat-lbl">Visi Bersama</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TEAM ─────────────────────────────────────────── -->
+<section class="section" id="team">
+  <div class="wrap">
+
+    <div class="team-header sr">
+      <div class="sec-label"><div class="dot" style="background:var(--c1)"></div> Ahli Pasukan</div>
+      <h2 class="sec-title">Tiga Orang, Banyak Kerja</h2>
+      <p class="sec-sub">Kami tak ramai, tapi kami produktif. Tiga individu yang sanggup kena "nanti dulu" berkali-kali demi AidanTech — dan tetap senyum setiap hari. Respect.</p>
+    </div>
+
+    <div class="cards">
+
+      <!-- KASMAN -->
+      <div class="card sr">
+        <div class="c-banner">
+          <img class="c-banner-img" src="Kasman.png" alt="Kasman"/>
+        </div>
+        <div class="c-body">
+          <div class="c-tag">BD Manager</div>
+          <div class="c-name">Kasman</div>
+          <p class="c-bio">Pemimpin strategik yang menerajui hala tuju pertumbuhan AidanTech. Dengan visi yang tajam dan pendekatan yang terukur, Kasman memastikan setiap peluang diterjemahkan kepada hasil yang nyata dan berkekalan.</p>
+          <div class="c-chips">
+            <span class="chip">Strategi Perniagaan</span>
+            <span class="chip">Kepimpinan</span>
+            <span class="chip">Perundingan</span>
+            <span class="chip">Market Analysis</span>
+          </div>
+          <div class="c-footer">
+            <a class="c-contact" href="mailto:kasman@aidan.my">✉ kasman@aidan.my</a>
+            <div class="c-socials">
+              <a class="soc" href="mailto:kasman@aidan.my" title="E-mel">📧</a>
+              <a class="soc soc-wa" href="https://wa.me/60185755459" target="_blank" rel="noopener" title="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYABIL -->
+      <div class="card sr d1">
+        <div class="c-banner">
+          <img class="c-banner-img" src="Syabil.png" alt="Syabil"/>
+        </div>
+        <div class="c-body">
+          <div class="c-tag">BD Executive</div>
+          <div class="c-name">Syabil</div>
+          <p class="c-bio">Penggerak di sebalik usaha pembinaan hubungan dan penerokaan pasaran baharu. Syabil membawa tenaga dan kreativiti dalam mendekati prospek serta membangunkan peluang perniagaan yang berimpak tinggi.</p>
+          <div class="c-chips">
+            <span class="chip">Sales Development</span>
+            <span class="chip">Hubungan Pelanggan</span>
+            <span class="chip">Prospecting</span>
+            <span class="chip">Pitching</span>
+          </div>
+          <div class="c-footer">
+            <a class="c-contact" href="mailto:syabil@aidan.my">✉ syabil@aidan.my</a>
+            <div class="c-socials">
+              <a class="soc" href="mailto:syabil@aidan.my" title="E-mel">📧</a>
+              <a class="soc soc-wa" href="https://wa.me/601121640604" target="_blank" rel="noopener" title="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIYANA -->
+      <div class="card sr d2">
+        <div class="c-banner">
+          <img class="c-banner-img" src="Liyana.png" alt="Liyana"/>
+        </div>
+        <div class="c-body">
+          <div class="c-tag">BD Executive</div>
+          <div class="c-name">Liyana</div>
+          <p class="c-bio">Pakar dalam komunikasi strategik dan pengurusan perkongsian. Liyana memastikan setiap kolaborasi berjalan lancar dan membawa nilai sebenar kepada AidanTech serta rakan kongsi perniagaan kami.</p>
+          <div class="c-chips">
+            <span class="chip">Partnership Mgmt</span>
+            <span class="chip">Komunikasi</span>
+            <span class="chip">Proposal Writing</span>
+            <span class="chip">Client Success</span>
+          </div>
+          <div class="c-footer">
+            <a class="c-contact" href="mailto:liyana@aidan.my">✉ liyana@aidan.my</a>
+            <div class="c-socials">
+              <a class="soc" href="mailto:liyana@aidan.my" title="E-mel">📧</a>
+              <a class="soc soc-wa" href="https://wa.me/60136321576" target="_blank" rel="noopener" title="WhatsApp">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT / MISI ─────────────────────────────────── -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-left sr">
+        <div class="sec-label"><div class="dot" style="background:var(--c2)"></div> Misi Kami</div>
+        <h2 class="sec-title">Dari "Hai Encik" ke "Kontrak Dah Sign"</h2>
+        <p class="sec-sub">Perjalanan BD dimulakan dengan mesej pertama yang awkward, dan berakhir dengan handshake yang memuaskan. Kami uruskan setiap langkah di tengah-tengah tu.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="p-icon">🔍</div>
+            <div class="p-content">
+              <strong>Cari Prospek (Lead Generation)</strong>
+              <span>Scroll LinkedIn pun kira kerja. Kami mengenal pasti bakal pelanggan terbaik sebelum pesaing sempat terfikir pun.</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="p-icon">🤝</div>
+            <div class="p-content">
+              <strong>Jaga Hubungan Pelanggan</strong>
+              <span>Bukan sekadar hantar e-mel biru-biru. Kami benar-benar ambil berat — sampai pelanggan rasa macam kawan lama.</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="p-icon">✍️</div>
+            <div class="p-content">
+              <strong>Tutup Tawaran (Deal Closing)</strong>
+              <span>Saat pen menyentuh kertas kontrak — itulah momen yang kami hidupkan. Proses rundingan kami teratur, berhemah, dan berkesan.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento sr d1">
+        <div class="bento-card">
+          <div class="bento-icon">📋</div>
+          <div class="bento-val">Pipeline Penuh</div>
+          <div class="bento-desc">CRM kami tak pernah sunyi. Setiap prospek dipantau rapi — dari "hai kenal tak?" sampai "boleh sign minggu ni?"</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">📊</div>
+          <div class="bento-val">Follow Up Raja</div>
+          <div class="bento-desc">Kami master dalam follow up yang tak annoying. Ada seni tersendiri untuk buat orang reply balik dengan senyum.</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">💰</div>
+          <div class="bento-val">Deal Ditutup</div>
+          <div class="bento-desc">Bila kontrak dah sign, barulah rasa kerja berbaloi. Kami pastikan setiap rundingan berakhir dengan kedua pihak tersenyum.</div>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">🔄</div>
+          <div class="bento-val">Klien Happy</div>
+          <div class="bento-desc">Pelanggan lama yang puas hati adalah jurujual terbaik kami. Kami jaga mereka baik-baik supaya mereka jaga kami balik.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ───────────────────────────────────────── -->
+<section class="section" id="values">
+  <div class="wrap">
+    <div class="values-hd sr">
+      <div class="sec-label"><div class="dot" style="background:var(--c3)"></div> Nilai Teras</div>
+      <h2 class="sec-title">Perangai Kami Di Tempat Kerja</h2>
+      <p class="sec-sub">Ini bukan nilai-nilai yang tulis atas dinding pastu lupa. Ini memang cara kami jalan setiap hari — tanya je bos kalau tak percaya.</p>
+    </div>
+    <div class="values-grid">
+      <div class="val-card sr">
+        <div class="val-icon-wrap">🎯</div>
+        <h3>Nombor Tak Bohong</h3>
+        <p>Kita boleh cerita panjang lebar, tapi pada akhirnya — berapa deal yang tutup? Kami kerja berasaskan angka, bukan andaian.</p>
+      </div>
+      <div class="val-card sr d1">
+        <div class="val-icon-wrap">🤝</div>
+        <h3>Kawan Dulu, Bisnes Kemudian</h3>
+        <p>Pelanggan terbaik adalah yang rasa selamat call kami masa ada masalah. Hubungan tu lebih berharga dari mana-mana kontrak.</p>
+      </div>
+      <div class="val-card sr d2">
+        <div class="val-icon-wrap">💬</div>
+        <h3>Cakap Kena Kena</h3>
+        <p>Tahu bila nak pitch, tahu bila nak dengar. Komunikasi yang betul bukan tentang banyak cakap — tapi tentang cakap benda yang tepat.</p>
+      </div>
+      <div class="val-card sr d3">
+        <div class="val-icon-wrap">🔍</div>
+        <h3>Mata Terbuka Selalu</h3>
+        <p>Peluang tak datang mengetuk pintu — kadang kena pergi cari sendiri. Kami sentiasa peka dengan apa yang berlaku di pasaran.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo"><img src="logo-white.png" alt="AidanTech" style="height:48px;width:auto;display:block;margin:0 auto"/></div>
+  <p class="footer-tagline">Business Development Division · Pitch. Follow Up. Repeat.</p>
+
+  <div class="footer-socials">
+    <a class="fsoc" href="https://www.facebook.com/AidanTechnologies.my" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a class="fsoc" href="https://www.instagram.com/aidantechnologies" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a class="fsoc" href="https://www.linkedin.com/company/aidantechnologies/" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+
+  <div class="footer-chips">
+    <span class="f-chip">Kasman</span>
+    <span class="f-chip">Syabil</span>
+    <span class="f-chip">Liyana</span>
+  </div>
+  <div class="footer-line"></div>
+  <p class="footer-copy">© 2026 AidanTech Sdn Bhd · Hak Cipta Terpelihara</p>
+</footer>
+
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in') })
+},{threshold:.12})
+document.querySelectorAll('.sr').forEach(el => io.observe(el))
+
+function toggleMobNav(){
+  document.getElementById('mob-nav-panel').classList.toggle('open')
+  document.getElementById('mob-nav-overlay').classList.toggle('open')
+}
+</script>
+<script>
+/* ── Hero login card ────────────────────────────── */
+function hlTab(t){
+  const isLogin=t==='login'
+  document.getElementById('hl-tab-login').classList.toggle('active',isLogin)
+  document.getElementById('hl-tab-daftar').classList.toggle('active',!isLogin)
+  document.getElementById('hl-v-login').classList.toggle('hl-h',!isLogin)
+  document.getElementById('hl-v-daftar').classList.toggle('hl-h',isLogin)
+}
+function hlEye(inputId,iconId){
+  const inp=document.getElementById(inputId),ico=document.getElementById(iconId)
+  if(inp.type==='password'){inp.type='text';ico.innerHTML='<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'}
+  else{inp.type='password';ico.innerHTML='<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'}
+}
+const hlStrC=['#ff4d4d','#ff9f43','#ffd32a','#2ed573'],hlStrL=['Terlalu lemah 😬','Boleh tahan 😐','Hampir selamat 👍','Kuat! 💪']
+function hlStrength(v){
+  let s=0
+  if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++
+  for(let i=1;i<=4;i++)document.getElementById('hl-sb'+i).style.background=i<=s?hlStrC[s-1]:'rgba(255,255,255,.1)'
+  document.getElementById('hl-slbl').textContent=v.length>0?(hlStrL[Math.min(s,4)-1]||''):''
+}
+function hlLogin(e){
+  e.preventDefault()
+  const email=document.getElementById('hl-email').value.trim().toLowerCase()
+  const pw=document.getElementById('hl-pw').value
+  const errEl=document.getElementById('hl-err'),errTxt=document.getElementById('hl-err-txt')
+  const btn=document.getElementById('hl-btn-login')
+  errEl.classList.remove('show');btn.classList.add('loading')
+  setTimeout(()=>{
+    btn.classList.remove('loading')
+    const accs=loLoadAcc(),user=accs.find(a=>a.email===email&&a.password===pw)
+    if(user){loSaveSession(user);location.href='dashboard.html'}
+    else{errTxt.textContent=accs.find(a=>a.email===email)?'Kata laluan tidak betul. Cuba semula.':'Akaun tidak dijumpai. Sila daftar dahulu.';errEl.classList.add('show')}
+  },900)
+}
+function hlDaftar(e){
+  e.preventDefault()
+  const nama=document.getElementById('hl-nama').value.trim()
+  const email=document.getElementById('hl-demail').value.trim().toLowerCase()
+  const pw=document.getElementById('hl-dpw').value
+  const pw2=document.getElementById('hl-dpw2').value
+  const btn=document.getElementById('hl-btn-daftar')
+  if(pw!==pw2){const f=document.getElementById('hl-dpw2');f.style.borderColor='#ff7070';f.style.boxShadow='0 0 0 3px rgba(255,100,100,.15)';return}
+  const accs=loLoadAcc()
+  if(accs.find(a=>a.email===email)){alert('E-mel ini sudah didaftarkan.');hlTab('login');return}
+  btn.classList.add('loading')
+  setTimeout(()=>{
+    btn.classList.remove('loading')
+    const u={name:nama||email.split('@')[0],email,password:pw,role:'Business Development',initial:(nama||email)[0].toUpperCase()}
+    accs.push(u);loSaveAcc(accs);loSaveSession(u);location.href='dashboard.html'
+  },1000)
+}
+
+function loGoogle(){
+  loSaveSession({name:'Pengguna Google',email:'',role:'Business Development',initial:'G'})
+  location.href='dashboard.html'
+}
+const LO_ACC='aidantech_accounts'
+function loLoadAcc(){try{return JSON.parse(localStorage.getItem(LO_ACC))||[]}catch{return[]}}
+function loSaveAcc(arr){localStorage.setItem(LO_ACC,JSON.stringify(arr))}
+function loSaveSession(u){sessionStorage.setItem('aidantech_user',JSON.stringify(u))}
+;(function loSeed(){
+  const list=loLoadAcc()
+  if(!list.find(a=>a.email==='kasman@aidan.my')){
+    list.push({name:'Kasman',email:'kasman@aidan.my',password:'password',role:'Head of Bizdev',initial:'K'})
+    loSaveAcc(list)
+  }
+})()
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
