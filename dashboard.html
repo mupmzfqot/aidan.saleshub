@@ -617,9 +617,9 @@ html.light #sh-col-popup > div:last-child{border-top-color:rgba(0,0,0,.09)!impor
       </div>
     </div>
 
-    <!-- Projek Berlari -->
+    <!-- Projek -->
     <div class="nav-item" id="ni-pb" onclick="toggleMenu('pb')">
-      <span class="ni">🚀</span><span class="nl">Projek Berlari</span><span class="chev">❯</span>
+      <span class="ni">🚀</span><span class="nl">Projek</span><span class="chev">❯</span>
     </div>
     <div class="sub-nav" id="sub-pb">
       <div class="sub-item" id="si-pb-senarai" onclick="goView('pb-senarai')">
@@ -1417,7 +1417,7 @@ Should the customer require Aidan Technologies personnel to be stationed at the 
       </div>
     </div>
 
-    <!-- ═══════ PROJEK BERLARI — SENARAI ═══════ -->
+    <!-- ═══════ PROJEK — SENARAI ═══════ -->
     <div class="view" id="view-pb-senarai">
       <div class="page-hd">
         <div class="page-hd-left">
@@ -1584,7 +1584,7 @@ Should the customer require Aidan Technologies personnel to be stationed at the 
       </div>
     </div>
 
-    <!-- ═══════ PROJEK BERLARI — KEMAJUAN ═══════ -->
+    <!-- ═══════ PROJEK — KEMAJUAN ═══════ -->
     <div class="view" id="view-pb-kemajuan">
       <div class="page-hd">
         <div class="page-hd-left">
@@ -1609,7 +1609,7 @@ Should the customer require Aidan Technologies personnel to be stationed at the 
       </div>
     </div>
 
-    <!-- ═══════ PROJEK BERLARI — LAPORAN ═══════ -->
+    <!-- ═══════ PROJEK — LAPORAN ═══════ -->
     <div class="view" id="view-pb-laporan">
       <div class="page-hd">
         <div class="page-hd-left">
@@ -2533,9 +2533,9 @@ const viewMap = {
   'jt-std':       {title:'Janji Temu — Save the Date',   nav:'ni-jt',  sub:'si-jt-std'},
   'jt-senarai':   {title:'Janji Temu — Senarai Event',  nav:'ni-jt',  sub:'si-jt-senarai'},
   'jt-laporan':   {title:'Janji Temu — Laporan',         nav:'ni-jt',  sub:'si-jt-laporan'},
-  'pb-senarai':   {title:'Projek Berlari — Senarai',     nav:'ni-pb',  sub:'si-pb-senarai'},
-  'pb-kemajuan':  {title:'Projek Berlari — Kemajuan',    nav:'ni-pb',  sub:'si-pb-kemajuan'},
-  'pb-laporan':   {title:'Projek Berlari — Laporan',     nav:'ni-pb',  sub:'si-pb-laporan'},
+  'pb-senarai':   {title:'Projek — Senarai',     nav:'ni-pb',  sub:'si-pb-senarai'},
+  'pb-kemajuan':  {title:'Projek — Kemajuan',    nav:'ni-pb',  sub:'si-pb-kemajuan'},
+  'pb-laporan':   {title:'Projek — Laporan',     nav:'ni-pb',  sub:'si-pb-laporan'},
   'tet-sistem':   {title:'Tetapan — Sistem',          nav:'ni-tet',   sub:'si-tet-sistem'},
   'tet-pengguna': {title:'Tetapan — Pengguna',        nav:'ni-tet',   sub:'si-tet-pengguna'},
   'tet-workflow': {title:'Tetapan — Workflow',         nav:'ni-tet',   sub:'si-tet-workflow'},
@@ -3175,7 +3175,7 @@ function exportPDF(type){
     const list = pbLoad().sort((a,b)=>b.ciptaOn.localeCompare(a.ciptaOn))
     const pbBx = s => { const m={'Aktif':'green','Dalam Proses':'cyan','Tertangguh':'yellow','Selesai':'purple','Dibatalkan':'red'}; return bx(m[s]||'gray',s||'—') }
     const pbCol = s => { const m={'Aktif':'#15803d','Dalam Proses':'#0277bd','Tertangguh':'#a16207','Selesai':'#7e22ce','Dibatalkan':'#dc2626'}; return m[s]||'#888' }
-    _pdfWin(`<table><colgroup><col style="width:3%"><col style="width:21%"><col style="width:9%"><col style="width:12%"><col style="width:10%"><col style="width:7%"><col style="width:7%"><col style="width:13%"><col style="width:10%"><col style="width:8%"></colgroup><thead><tr><th>#</th><th>Nama Projek</th><th>No. Rujukan</th><th>Klien</th><th>Nilai (RM)</th><th>Mula</th><th>Sasaran</th><th>Kemajuan</th><th>Status</th><th>PIC</th></tr></thead><tbody>${!list.length?noRec(10):list.map((p,i)=>{ const pct=p.pct??0,col=pbCol(p.status); return `<tr><td style="color:#888">${i+1}</td><td><strong>${p.nama||'—'}</strong></td><td style="color:#888">${p.ref||'—'}</td><td>${p.klien||'—'}</td><td style="text-align:right;font-weight:700">RM ${pbFmtRM(p.nilai)}</td><td>${pbFmtDate(p.mula)}</td><td>${pbFmtDate(p.tamat)}</td><td><div style="display:flex;align-items:center;gap:4px"><div style="flex:1;background:#f0e8ff;border-radius:2px;height:5px;overflow:hidden"><div style="width:${pct}%;background:${col};height:100%;border-radius:2px"></div></div><span style="font-size:9px;font-weight:700;color:${col}">${pct}%</span></div></td><td>${pbBx(p.status)}</td><td style="font-size:9.5px">${p.pic||'—'}</td></tr>` }).join('')}</tbody></table><div style="font-size:9px;color:#888">Jumlah rekod: ${list.length}</div>`, 'Senarai Projek Berlari')
+    _pdfWin(`<table><colgroup><col style="width:3%"><col style="width:21%"><col style="width:9%"><col style="width:12%"><col style="width:10%"><col style="width:7%"><col style="width:7%"><col style="width:13%"><col style="width:10%"><col style="width:8%"></colgroup><thead><tr><th>#</th><th>Nama Projek</th><th>No. Rujukan</th><th>Klien</th><th>Nilai (RM)</th><th>Mula</th><th>Sasaran</th><th>Kemajuan</th><th>Status</th><th>PIC</th></tr></thead><tbody>${!list.length?noRec(10):list.map((p,i)=>{ const pct=p.pct??0,col=pbCol(p.status); return `<tr><td style="color:#888">${i+1}</td><td><strong>${p.nama||'—'}</strong></td><td style="color:#888">${p.ref||'—'}</td><td>${p.klien||'—'}</td><td style="text-align:right;font-weight:700">RM ${pbFmtRM(p.nilai)}</td><td>${pbFmtDate(p.mula)}</td><td>${pbFmtDate(p.tamat)}</td><td><div style="display:flex;align-items:center;gap:4px"><div style="flex:1;background:#f0e8ff;border-radius:2px;height:5px;overflow:hidden"><div style="width:${pct}%;background:${col};height:100%;border-radius:2px"></div></div><span style="font-size:9px;font-weight:700;color:${col}">${pct}%</span></div></td><td>${pbBx(p.status)}</td><td style="font-size:9.5px">${p.pic||'—'}</td></tr>` }).join('')}</tbody></table><div style="font-size:9px;color:#888">Jumlah rekod: ${list.length}</div>`, 'Senarai Projek')
   }
 
   else if(type==='pb-laporan'){
@@ -3186,7 +3186,7 @@ function exportPDF(type){
     const stCols={'Aktif':'#15803d','Dalam Proses':'#0277bd','Tertangguh':'#a16207','Selesai':'#7e22ce','Dibatalkan':'#dc2626'}
     const barRows=['Aktif','Dalam Proses','Tertangguh','Selesai','Dibatalkan'].map(s=>{ const c=data.filter(p=>p.status===s).length; if(!c) return ''; const pct=total>0?Math.round(c/total*100):0; const col=stCols[s]; return `<div class="bar-row"><div class="bar-lbl" style="color:${col}">${s}</div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div><div class="bar-cnt">${c}</div></div>` }).join('')
     const aktifRows=data.filter(p=>p.status==='Aktif'||p.status==='Dalam Proses').sort((a,b)=>(b.pct??0)-(a.pct??0)).map(p=>{ const pct=p.pct??0,col=stCols[p.status]||'#7b2ff7'; return `<div class="prog-row"><div class="prog-name"><strong>${p.nama}</strong><div class="prog-sub">${p.klien||'—'} · PIC: ${p.pic||'—'}</div></div><div class="prog-bg"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div><div class="prog-pct" style="color:${col}">${pct}%</div></div>` }).join('')
-    _pdfWin(`<div class="kpi-row"><div class="kpi-box"><div class="kpi-val">${total}</div><div class="kpi-lbl">Jumlah Projek</div></div><div class="kpi-box"><div class="kpi-val">${aktif}</div><div class="kpi-lbl">Aktif / Dalam Proses</div></div><div class="kpi-box"><div class="kpi-val">${selesai}</div><div class="kpi-lbl">Selesai</div></div><div class="kpi-box"><div class="kpi-val">RM ${nilaiStr}</div><div class="kpi-lbl">Jumlah Nilai (RM)</div></div></div><div class="lap-grid"><div><div class="sec-title">Mengikut Status</div>${barRows||'<div style="color:#888;font-size:9px">Tiada data.</div>'}</div><div><div class="sec-title">Projek Aktif Terkini</div>${aktifRows||'<div style="color:#888;font-size:9px">Tiada projek aktif.</div>'}</div></div>`, 'Laporan Projek Berlari')
+    _pdfWin(`<div class="kpi-row"><div class="kpi-box"><div class="kpi-val">${total}</div><div class="kpi-lbl">Jumlah Projek</div></div><div class="kpi-box"><div class="kpi-val">${aktif}</div><div class="kpi-lbl">Aktif / Dalam Proses</div></div><div class="kpi-box"><div class="kpi-val">${selesai}</div><div class="kpi-lbl">Selesai</div></div><div class="kpi-box"><div class="kpi-val">RM ${nilaiStr}</div><div class="kpi-lbl">Jumlah Nilai (RM)</div></div></div><div class="lap-grid"><div><div class="sec-title">Mengikut Status</div>${barRows||'<div style="color:#888;font-size:9px">Tiada data.</div>'}</div><div><div class="sec-title">Projek Aktif Terkini</div>${aktifRows||'<div style="color:#888;font-size:9px">Tiada projek aktif.</div>'}</div></div>`, 'Laporan Projek')
   }
 
   else if(type==='tet-log'){
@@ -4259,7 +4259,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.desc-ta').forEach(ta => descInit(ta))
 })
 
-/* ═══ PROJEK BERLARI ════════════════════════════════ */
+/* ═══ PROJEK ════════════════════════════════ */
 const PB_KEY = 'aidantech_projek_berlari'
 let pbEditId = null
 
